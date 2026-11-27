@@ -9,8 +9,8 @@
     -->
   <parent>
     <groupId>io.github.jinahya</groupId>
-    <artifactId>jinahya-parent</artifactId>
-    <version>1.1.2</version>
+    <artifactId>jakarta-persistence-applied-data-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
   </parent>
 
   <groupId>io.github.jinahya</groupId>
@@ -52,48 +52,19 @@
   </issueManagement>
 
   <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <!--
       Upstream (heads-of-governments-persistence) compiles its main sources at release 17 and its tests at 25; 17 is
       therefore the floor for anything compiled against its entities. Both halves here are 25.
       -->
     <maven.compiler.source>25</maven.compiler.source>
-    <maven.compiler.target>${maven.compiler.source}</maven.compiler.target>
-    <maven.compiler.release>${maven.compiler.target}</maven.compiler.release>
     <maven.compiler.testSource>${maven.compiler.source}</maven.compiler.testSource>
     <maven.compiler.testTarget>${maven.compiler.testSource}</maven.compiler.testTarget>
     <maven.compiler.testRelease>${maven.compiler.testSource}</maven.compiler.testRelease>
-    <!--
-      Keep parameter names in the class files. Jakarta Data binds a query method's parameters by their names
-      (`@By`-less `findByCountry(String country)`, `:country` in @Query) and the processor reads them from source, but a
-      consumer compiling against this jar sees them only if they are kept.
-      -->
-    <maven.compiler.parameters>true</maven.compiler.parameters>
-
-    <!--
-      Quarkus runs the tests: it bootstraps Hibernate ORM, injects the repositories hibernate-processor generates, and
-      manages, through its BOM, every jakarta.* API (jakarta.data-api 1.0.1, jakarta.persistence-api 3.2) and JUnit.
-      https://quarkus.io/guides/hibernate-orm
-      https://central.sonatype.com/artifact/io.quarkus.platform/quarkus-bom/versions
-      -->
-    <version.io.quarkus.platform>3.40.1.1</version.io.quarkus.platform>
 
     <!-- The sibling, at the unified version: `./mvnw -DskipTests install` it to pick up a change there. -->
     <version.heads-of-governments-persistence>0.6.12-SNAPSHOT</version.heads-of-governments-persistence>
 
-    <!-- The versions below are upstream's, where it names the same. -->
-    <!-- https://central.sonatype.com/artifact/org.projectlombok/lombok/versions -->
-    <version.org.projectlombok>1.18.48</version.org.projectlombok>
-    <!-- https://central.sonatype.com/artifact/org.xerial/sqlite-jdbc/versions -->
-    <version.org.xerial.sqlite-jdbc>3.54.1.0</version.org.xerial.sqlite-jdbc>
-    <!-- https://central.sonatype.com/artifact/org.assertj/assertj-core/versions -->
-    <version.org.assertj>4.0.0-M1</version.org.assertj>
-
-    <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-surefire-plugin/versions -->
-    <version.maven-surefire>3.6.1</version.maven-surefire>
-    <version.maven-failsafe>${version.maven-surefire}</version.maven-failsafe>
   </properties>
 
   <dependencyManagement>
@@ -251,26 +222,6 @@
   </dependencies>
 
   <build>
-    <pluginManagement>
-      <plugins>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-compiler-plugin</artifactId>
-          <!-- https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-compiler-plugin/versions -->
-          <version>3.16.0</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-surefire-plugin</artifactId>
-          <version>${version.maven-surefire}</version>
-        </plugin>
-        <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-failsafe-plugin</artifactId>
-          <version>${version.maven-failsafe}</version>
-        </plugin>
-      </plugins>
-    </pluginManagement>
     <plugins>
       <!--
         Two processors on the processor path of both executions, default-compile and default-testCompile: Lombok, and
@@ -299,39 +250,6 @@
             <arg>-Xlint</arg>
           </compilerArgs>
         </configuration>
-      </plugin>
-      <!-- Dependency convergence and the Maven version come from jinahya-parent; the JDK and the profiles from here. -->
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-enforcer-plugin</artifactId>
-        <executions>
-          <execution>
-            <!-- The build JDK: the compiler release above is 25. -->
-            <id>enforce-require-java-version</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireJavaVersion>
-                  <version>[25,)</version>
-                </requireJavaVersion>
-              </rules>
-            </configuration>
-          </execution>
-          <execution>
-            <!-- A -P naming a profile that does not exist is silently ignored by Maven; this makes it a failure. -->
-            <id>enforce-require-profile-ids-exist</id>
-            <goals>
-              <goal>enforce</goal>
-            </goals>
-            <configuration>
-              <rules>
-                <requireProfileIdsExist />
-              </rules>
-            </configuration>
-          </execution>
-        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
