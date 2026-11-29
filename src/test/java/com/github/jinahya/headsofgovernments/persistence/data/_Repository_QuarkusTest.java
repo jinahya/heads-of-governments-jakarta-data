@@ -7,8 +7,8 @@ import java.util.Objects;
 
 /**
  * An abstract {@link io.quarkus.test.junit.QuarkusTest} of a repository, against
- * {@code heads_of_governments.sqlite3}, a test resource, as {@code application.yaml}
- * configures it; no {@code persistence.xml}.
+ * {@code heads_of_governments.sqlite3}, a test resource, as {@code application.yaml} configures it;
+ * no {@code persistence.xml}.
  * <p>
  * Each concrete subclass is annotated {@link io.quarkus.test.junit.QuarkusTest} itself; Quarkus
  * does not make a test of a class that only inherits it.

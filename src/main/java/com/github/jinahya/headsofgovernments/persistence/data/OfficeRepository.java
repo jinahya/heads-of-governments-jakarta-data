@@ -31,7 +31,8 @@ public interface OfficeRepository
     List<Office> findAllByOrderByCountryAsc();
 
     /**
-     * Finds all offices, ordered by their countries, each with its heads fetched in the same query.
+     * Finds all offices, ordered by their countries, each with its heads fetched in the same
+     * query.
      *
      * @return a list of all offices, with their heads.
      */

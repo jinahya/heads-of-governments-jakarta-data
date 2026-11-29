@@ -33,12 +33,12 @@ class HeadRepository_QuarkusTest
         void countryAscTermStartAsc() {
             final var heads = repositoryInstance().findAll(
                     jakarta.data.Order.by(jakarta.data.Sort.asc("country"),
-                                         jakarta.data.Sort.asc("termStart"))
+                                          jakarta.data.Sort.asc("termStart"))
             );
             assertThat(heads).hasSize(285);
             assertThat(heads).isSortedAccordingTo(
                     java.util.Comparator.comparing((Head h) -> h.getOffice().getCountry())
-                                            .thenComparing(Head::getTermStart));
+                            .thenComparing(Head::getTermStart));
         }
     }
 
@@ -51,12 +51,12 @@ class HeadRepository_QuarkusTest
             final var page = repositoryInstance().findAll(
                     jakarta.data.page.PageRequest.ofSize(10),
                     jakarta.data.Order.by(jakarta.data.Sort.asc("country"),
-                                         jakarta.data.Sort.asc("termStart"))
+                                          jakarta.data.Sort.asc("termStart"))
             );
             assertThat(page.content()).hasSize(10);
             assertThat(page.content()).isSortedAccordingTo(
                     java.util.Comparator.comparing((Head h) -> h.getOffice().getCountry())
-                                            .thenComparing(Head::getTermStart));
+                            .thenComparing(Head::getTermStart));
             assertThat(page.totalElements()).isEqualTo(285L);
         }
     }

@@ -130,7 +130,8 @@ class OfficeRepository_QuarkusTest
                     .containsExactlyElementsOf(countryList());
             assertThat(offices).allSatisfy(o -> assertThat(o.getHeads())
                     .isNotEmpty()
-                    .allSatisfy(h -> assertThat(h.getOffice().getCountry()).isEqualTo(o.getCountry())));
+                    .allSatisfy(
+                            h -> assertThat(h.getOffice().getCountry()).isEqualTo(o.getCountry())));
             assertThat(offices)
                     .filteredOn(o -> o.getCountry().equals("KR"))
                     .singleElement()
